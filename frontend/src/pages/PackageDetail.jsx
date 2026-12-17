@@ -62,20 +62,8 @@ function PackageDetail() {
 
     // Fetch detected carriers from KeyDelivery
     try {
-      const response = await fetch(`http://localhost:8000/api/carriers/detect`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
-        body: JSON.stringify({ tracking_number: packageData.tracking_number })
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        // data should be array of {carrier_id, carrier_name}
-        setDetectedCarriers(data.carriers || []);
-      }
+      const response = await packagesAPI.detectCarriers(packageData.tracking_number);
+      setDetectedCarriers(response.data.carriers);
     } catch (err) {
       console.error('Failed to detect carriers:', err);
       setDetectedCarriers([]);
@@ -84,8 +72,8 @@ function PackageDetail() {
 
   const handleSaveCarrier = async () => {
     try {
-      await packagesAPI.update(id, { carrier: newCarrier });
-      setPackageData({ ...packageData, carrier: newCarrier });
+      const updated = await packagesAPI.update(id, { carrier: newCarrier });
+      setPackageData(updated.data);
       setEditingCarrier(false);
       setDetectedCarriers([]);
       // Refresh tracking info with new carrier
@@ -198,12 +186,12 @@ function PackageDetail() {
                       ) : (
                         // Fallback to common carriers if detection failed
                         <>
-                          <option value="dhl">DHL</option>
+                          <option value="dhlen">DHL Express</option>
                           <option value="dhl_de">DHL Deutschland</option>
                           <option value="ups">UPS</option>
                           <option value="fedex">FedEx</option>
                           <option value="usps">USPS</option>
-                          <option value="correos">Correos</option>
+                          <option value="spain_correos_es">Correos</option>
                           <option value="gls">GLS</option>
                           <option value="seur">SEUR</option>
                         </>

@@ -48,7 +48,7 @@ class PasswordReset(BaseModel):
 # Package schemas
 class PackageCreate(BaseModel):
     tracking_number: str
-    carrier: str
+    carrier: str = "auto"
     description: Optional[str] = None
 
 
@@ -78,6 +78,19 @@ class TrackingInfo(BaseModel):
     history: List[Dict[str, Any]]
     error: Optional[str]
     carrier: Optional[str] = None
+
+
+class CarrierDetectRequest(BaseModel):
+    tracking_number: str
+
+
+class DetectedCarrier(BaseModel):
+    carrier_id: str
+    carrier_name: str
+
+
+class DetectedCarriers(BaseModel):
+    carriers: List[DetectedCarrier]
 
 
 class CarrierInfo(BaseModel):

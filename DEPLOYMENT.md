@@ -25,7 +25,7 @@ cp backend/.env.example backend/.env
 Edit `backend/.env` and update:
 ```env
 # REQUIRED: Change this to a strong random key in production!
-SECRET_KEY=your-secret-key-here-change-in-production
+SECRET_KEY=  # required, generate with: openssl rand -hex 32
 
 # OPTIONAL: For password recovery feature
 SMTP_HOST=smtp.gmail.com

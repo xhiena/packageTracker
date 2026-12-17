@@ -28,7 +28,7 @@ function AddPackageModal({ onClose, onSuccess }) {
       const packageData = {
         tracking_number: formData.tracking_number,
         description: formData.nickname || null
-        // Carrier is omitted, backend defaults to "auto"
+        // Carrier is omitted, the backend detects it
       };
       await packagesAPI.add(packageData);
       onSuccess();

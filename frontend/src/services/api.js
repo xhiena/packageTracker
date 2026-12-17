@@ -43,6 +43,7 @@ export const authAPI = {
 // Packages API
 export const packagesAPI = {
   getAll: () => api.get('/api/packages/'),
+  detectCarriers: (trackingNumber) => api.post('/api/packages/detect', { tracking_number: trackingNumber }),
   add: (packageData) => api.post('/api/packages/', packageData),
   get: (id) => api.get(`/api/packages/${id}`),
   update: (id, data) => api.put(`/api/packages/${id}`, data),
