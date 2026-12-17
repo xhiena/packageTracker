@@ -60,8 +60,9 @@ cd packageTracker
 cp backend/.env.example backend/.env
 ```
 
-3. Configure SMTP settings in `backend/.env` (optional, for password recovery):
+3. Set `SECRET_KEY` in `backend/.env` (required, generate it with `openssl rand -hex 32`). SMTP settings are optional, for password recovery:
 ```env
+SECRET_KEY=paste-your-generated-key
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=your-email@gmail.com
@@ -123,6 +124,7 @@ View coverage report in `backend/htmlcov/index.html`
 
 ### Packages
 - `GET /api/packages/carriers` - Get supported carriers
+- `POST /api/packages/detect` - Suggest carriers for a tracking number
 - `POST /api/packages/` - Add a new package
 - `GET /api/packages/` - List all user packages
 - `GET /api/packages/{id}` - Get package details
@@ -137,7 +139,7 @@ View coverage report in `backend/htmlcov/index.html`
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `DATABASE_URL` | PostgreSQL connection string | `postgresql://...` |
-| `SECRET_KEY` | JWT secret key | Change in production! |
+| `SECRET_KEY` | JWT secret key | None, required |
 | `ALGORITHM` | JWT algorithm | `HS256` |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | Token expiration | `30` |
 | `SMTP_HOST` | SMTP server host | `smtp.gmail.com` |

@@ -1,3 +1,8 @@
+import os
+
+# Settings refuses to load without a key, so set one before importing the app
+os.environ.setdefault("SECRET_KEY", "test-only-secret-key")
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine

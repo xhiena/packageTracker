@@ -20,7 +20,8 @@ def get_current_user(
     )
     
     payload = decode_access_token(token)
-    if payload is None:
+    # Typed tokens (e.g. password reset) are not access tokens
+    if payload is None or payload.get("type") is not None:
         raise credentials_exception
     
     username: str = payload.get("sub")
